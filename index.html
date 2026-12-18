@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tip Split Calculator</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#fdf2f8;color:#312;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}main{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(120,20,80,.15)}h1{margin-top:0;color:#be185d}label{display:block;margin:16px 0 6px;font-weight:650;color:#123}input,select,button{width:100%;padding:12px;border:1px solid #f3c2d8;border-radius:10px;font-size:1rem;box-sizing:border-box}button{background:#db2777;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#result{background:#fce7f3;color:#123;border-radius:12px;padding:16px;margin-top:20px;line-height:1.6}</style></head>
+<body><main>
+<h1>🧾 Tip Split Calculator</h1><p>Split a bill fairly, including tip, between everyone at the table.</p>
+<label for="bill">Bill amount</label><input id="bill" type="number" min="0" step="0.01" value="86.50">
+<label for="tip">Tip</label><select id="tip"><option value="0">No tip</option><option value="5">5%</option><option value="10" selected>10%</option><option value="12.5">12.5%</option><option value="15">15%</option><option value="20">20%</option></select>
+<label for="people">Number of people</label><input id="people" type="number" min="1" max="100" value="4">
+<button id="calc" type="button">Split the bill</button><div id="result" aria-live="polite"></div>
+</main><script>
+const $=id=>document.getElementById(id),fmt=n=>n.toFixed(2);
+function calc(){const bill=Number($('bill').value),tip=bill*Number($('tip').value)/100,people=Math.floor(Number($('people').value));
+if(bill<0||!people||people<1){$('result').textContent='Please enter a valid bill and at least one person.';return;}
+const total=bill+tip;$('result').innerHTML='<strong>Each person pays: '+fmt(total/people)+'</strong><br>Tip: '+fmt(tip)+' · Total with tip: '+fmt(total);}
+$('calc').addEventListener('click',calc);calc();
+</script></body></html>
